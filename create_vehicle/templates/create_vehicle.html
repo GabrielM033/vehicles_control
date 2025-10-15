@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Veículos</title>
+</head>
+
+<body>
+    <h2>Criar Veículos</h2>
+    <p>Ao clicar no botão "Criar", serão gerados 100 veículos fictícios, os quais serão exibidos no campo de texto...</p><br>
+
+    <form method="POST">
+
+        {% csrf_token %}
+        <textarea placeholder="Veículos...">{{return_vehicle}}</textarea>
+        <button type="submit" name="button" value="crate" >Criar</button>
+        <button type="submit" name="button" value="clear">Limpar</button>
+
+    </form>
+
+</body>
+</html>

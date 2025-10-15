@@ -1,0 +1,11 @@
+version: '3'
+services:
+
+  web-vehicles:
+    build:
+      dockerfile: Dockerfile
+      context: .
+    image: 'vehiclescontrol-tag1'
+    container_name: 'vehiclescontrol-conatiner1'
+    ports:
+      - '8000:8000'

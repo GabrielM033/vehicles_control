@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Area Customer</title>
+</head>
+
+
+<body>
+
+    <h2>Área de Pesquisa</h2>
+    <p>O formulário a seguir estará disponível para interação do cliente com o setor de controle de veículos,
+        por meio da aplicação de filtros.</p>
+
+
+    <form method="POST" name="form_customer">
+        <fieldset>
+            {% csrf_token %}
+
+            <label for="model_car"><strong>Selecione o modelo:</strong></label>
+            <select id="model_car" name="model_car">
+                {% for model_current in model_select %}
+
+                    <option disabled selected hidden="">...</option>
+                    <option value="{{ model_current.model }}">{{ model_current.model }}</option>
+
+                {% endfor %}
+            </select><br> <br>
+
+
+            <label for="year_car"><strong>Selecione o ano de fabricação:</strong></label>
+            <select id="year_car" name="area_year">
+                {% for year_current in year_select %}
+
+                    <option disabled selected hidden="">...</option>
+                    <option value="{{ year_current.year }}">{{ year_current.year }}</option>
+
+                {% endfor %}
+            </select><br> <br>
+
+            <label for="value_car"><strong>Selecione o valor do veículo:</strong></label>
+            <select id="value_car" name="area_value">
+                {% for value_current in values %}
+
+                    <option disabled selected hidden="">...</option>
+                    <option value="{{ value_current.value }}">{{ value_current.value }}</option>
+
+                {% endfor %}
+            </select><br> <br><br>
+
+            <textarea name="camp_text_customer" placeholder="Informações..." readonly>{{ return_data }}</textarea> <br>
+            Observação: O valor dos veículos e o ano será sempre retornado de forma igual ou inferior ao valor informado. <br><br>
+            <button name="button" value="send">Enviar</button>
+            <button name="button" value="clear">Limpar</button>
+        </fieldset>
+    </form>
+
+
+</body>
+</html>
